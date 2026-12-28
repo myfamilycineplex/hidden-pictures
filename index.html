@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เปิดป้ายทายภาพ · 36 ช่อง (Material You)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Android 17 Material You (Material 3 Expressive) Design Tokens */
+        :root {
+            --md-primary: #006A60;
+            --md-on-primary: #FFFFFF;
+            --md-primary-container: #9EF2E4;
+            --md-on-primary-container: #00201C;
+
+            --md-secondary: #4A635F;
+            --md-on-secondary: #FFFFFF;
+            --md-secondary-container: #CCE8E2;
+            --md-on-secondary-container: #05201C;
+
+            --md-tertiary: #6B538C;
+            --md-on-tertiary: #FFFFFF;
+            --md-tertiary-container: #EDDCFF;
+            --md-on-tertiary-container: #250E44;
+
+            --md-background: #F4F7F6;
+            --md-surface: #FFFFFF;
+            --md-surface-container-low: #F8FAF9;
+            --md-surface-container: #EDF2F0;
+            --md-surface-container-high: #E4ECEA;
+            --md-surface-container-highest: #DCE5E2;
+
+            --md-on-surface: #171D1C;
+            --md-on-surface-variant: #3F4947;
+            --md-outline: #6F7977;
+            --md-outline-variant: #BEC9C6;
+
+            --md-shape-xl: 28px;
+            --md-shape-lg: 20px;
+            --md-shape-md: 16px;
+            --md-shape-pill: 9999px;
+
+            --md-elevation-1: 0 1px 3px rgba(0, 32, 28, 0.06), 0 1px 2px rgba(0, 32, 28, 0.04);
+            --md-elevation-2: 0 4px 12px rgba(0, 32, 28, 0.08), 0 2px 4px rgba(0, 32, 28, 0.04);
+            --md-elevation-3: 0 12px 32px rgba(0, 32, 28, 0.14), 0 4px 8px rgba(0, 32, 28, 0.06);
+
+            --md-motion-emphasized: cubic-bezier(0.2, 0.0, 0, 1.0);
+            --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--md-background);
+            background-image:
+                radial-gradient(at 15% 10%, rgba(158, 242, 228, 0.35) 0px, transparent 50%),
+                radial-gradient(at 85% 90%, rgba(237, 220, 255, 0.4) 0px, transparent 50%);
+            background-attachment: fixed;
+            font-family: var(--font-sans);
+            color: var(--md-on-surface);
+            padding: 20px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+
+        .game-container {
+            max-width: 960px;
+            width: 100%;
+            background: var(--md-surface);
+            border-radius: var(--md-shape-xl);
+            padding: 24px;
+            box-shadow: var(--md-elevation-2);
+            border: 1px solid rgba(190, 201, 198, 0.45);
+        }
+
+        /* Top App Bar */
+        .title-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+            border-radius: var(--md-shape-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            box-shadow: var(--md-elevation-1);
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--md-on-surface);
+            letter-spacing: -0.02em;
+        }
+
+        .chip-version {
+            background: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            padding: 6px 14px;
+            border-radius: var(--md-shape-pill);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        /* Control Surface Container */
+        .control-card {
+            background: var(--md-surface-container);
+            border-radius: var(--md-shape-lg);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .row-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .field {
+            flex: 1 1 240px;
+            min-width: 0;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--md-on-surface-variant);
+            margin-bottom: 6px;
+            padding-left: 4px;
+        }
+
+        .hint-text {
+            font-size: 0.72rem;
+            color: var(--md-outline);
+            margin-top: 5px;
+            padding-left: 4px;
+        }
+
+        input[type="text"] {
+            font-family: var(--font-sans);
+            background: var(--md-surface);
+            color: var(--md-on-surface);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-shape-md);
+            padding: 11px 16px;
+            width: 100%;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s var(--md-motion-emphasized), box-shadow 0.2s var(--md-motion-emphasized);
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--md-primary);
+            box-shadow: 0 0 0 3px rgba(0, 106, 96, 0.14);
+        }
+
+        input[type="text"]::placeholder {
+            color: var(--md-outline);
+            opacity: 0.75;
+        }
+
+        /* Material 3 File Input */
+        .file-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--md-surface);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-shape-md);
+            padding: 6px 10px 6px 6px;
+            gap: 10px;
+            transition: border-color 0.2s var(--md-motion-emphasized);
+        }
+
+        .file-input-wrap:focus-within {
+            border-color: var(--md-primary);
+            box-shadow: 0 0 0 3px rgba(0, 106, 96, 0.14);
+        }
+
+        input[type="file"] {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--md-on-surface-variant);
+            width: 100%;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.82rem;
+            background: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+            border: none;
+            border-radius: var(--md-shape-pill);
+            padding: 8px 16px;
+            margin-right: 10px;
+            cursor: pointer;
+            transition: filter 0.2s var(--md-motion-emphasized);
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            filter: brightness(0.95);
+        }
+
+        /* Material 3 Expressive Buttons */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        button {
+            font-family: var(--font-sans);
+            border: none;
+            outline: none;
+            border-radius: var(--md-shape-pill);
+            padding: 11px 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.2s var(--md-motion-emphasized), box-shadow 0.2s var(--md-motion-emphasized), background-color 0.2s var(--md-motion-emphasized), filter 0.2s var(--md-motion-emphasized);
+            white-space: nowrap;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--md-primary);
+            outline-offset: 2px;
+        }
+
+        .btn-filled {
+            background: var(--md-primary);
+            color: var(--md-on-primary);
+            box-shadow: var(--md-elevation-1);
+        }
+
+        .btn-filled:hover {
+            box-shadow: var(--md-elevation-2);
+            filter: brightness(1.06);
+        }
+
+        .btn-tonal {
+            background: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+        }
+
+        .btn-tonal:hover {
+            filter: brightness(0.96);
+        }
+
+        .btn-outline {
+            background: var(--md-surface);
+            color: var(--md-primary);
+            border: 1px solid var(--md-outline-variant);
+        }
+
+        .btn-outline:hover {
+            background: var(--md-surface-container-high);
+            border-color: var(--md-outline);
+        }
+
+        .btn-surprise {
+            background: var(--md-tertiary-container);
+            color: var(--md-on-tertiary-container);
+            box-shadow: var(--md-elevation-1);
+        }
+
+        .btn-surprise:hover {
+            box-shadow: var(--md-elevation-2);
+            filter: brightness(0.96);
+        }
+
+        .btn-reveal {
+            background: var(--md-tertiary);
+            color: var(--md-on-tertiary);
+            box-shadow: var(--md-elevation-1);
+        }
+
+        .btn-reveal:hover {
+            box-shadow: var(--md-elevation-2);
+            filter: brightness(1.08);
+        }
+
+        /* Stats Bar (Material You Chips & Metric Pill) */
+        .stats-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--md-surface-container-low);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-shape-lg);
+            padding: 10px 14px;
+            margin-bottom: 18px;
+        }
+
+        .stats-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .score-badge {
+            background: var(--md-primary);
+            color: var(--md-on-primary);
+            padding: 6px 18px;
+            border-radius: var(--md-shape-pill);
+            font-weight: 700;
+            font-size: 1.15rem;
+            font-variant-numeric: tabular-nums;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tile-counter {
+            background: var(--md-surface-container-high);
+            color: var(--md-on-surface);
+            padding: 6px 14px;
+            border-radius: var(--md-shape-pill);
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .status-text {
+            background: var(--md-surface-container);
+            color: var(--md-on-surface-variant);
+            padding: 6px 16px;
+            border-radius: var(--md-shape-pill);
+            font-weight: 500;
+            font-size: 0.82rem;
+            flex: 1 1 auto;
+            text-align: right;
+            min-width: 180px;
+        }
+
+        /* 6x6 Puzzle Grid */
+        .puzzle-wrapper {
+            border-radius: var(--md-shape-lg);
+            overflow: hidden;
+            background: var(--md-surface-container-highest);
+            box-shadow: var(--md-elevation-2);
+            border: 1px solid var(--md-outline-variant);
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0;
+            width: 100%;
+            position: relative;
+        }
+
+        .tile {
+            cursor: pointer;
+            position: relative;
+            margin: 0;
+            padding: 0;
+            border: none;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .tile canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+            opacity: 1;
+        }
+
+        .tile .cover-layer {
+            position: absolute;
+            inset: 0;
+            background: var(--md-secondary-container);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--md-on-secondary-container);
+            z-index: 4;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            transition: transform 0.25s var(--md-motion-emphasized), opacity 0.22s var(--md-motion-emphasized), background-color 0.18s var(--md-motion-emphasized);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tile:hover .cover-layer {
+            background: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+        }
+
+        .tile:active .cover-layer {
+            transform: scale(0.94);
+        }
+
+        .tile .cover-layer span {
+            font-size: 1rem;
+        }
+
+        .tile.revealed {
+            cursor: default;
+        }
+
+        .tile.revealed .cover-layer {
+            opacity: 0;
+            transform: scale(0.82);
+            pointer-events: none;
+        }
+
+        /* Feedback Banner */
+        #messageArea {
+            min-height: 44px;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback-pill {
+            background: var(--md-tertiary-container);
+            color: var(--md-on-tertiary-container);
+            border-radius: var(--md-shape-pill);
+            padding: 8px 20px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-align: center;
+            animation: popIn 0.25s var(--md-motion-emphasized);
+        }
+
+        .feedback-pill.primary {
+            background: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+        }
+
+        /* Material 3 Dialog Modal */
+        .answer-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(23, 29, 28, 0.45);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .answer-card {
+            background: var(--md-surface);
+            border-radius: var(--md-shape-xl);
+            padding: 32px;
+            text-align: center;
+            max-width: 100%;
+            width: 420px;
+            box-shadow: var(--md-elevation-3);
+            border: 1px solid var(--md-outline-variant);
+            animation: popIn 0.28s var(--md-motion-emphasized);
+        }
+
+        .answer-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--md-on-surface-variant);
+            margin-bottom: 12px;
+        }
+
+        .big-answer {
+            background: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+            font-size: 1.85rem;
+            font-weight: 800;
+            padding: 14px 26px;
+            border-radius: var(--md-shape-lg);
+            display: inline-block;
+            margin: 8px 0 18px;
+            word-break: break-word;
+        }
+
+        .score-got {
+            background: var(--md-surface-container);
+            color: var(--md-on-surface);
+            border-radius: var(--md-shape-pill);
+            padding: 10px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--md-surface-container-high);
+            font-size: 0.76rem;
+            color: var(--md-outline);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .version-center {
+            background: var(--md-surface-container);
+            color: var(--md-on-surface-variant);
+            padding: 4px 12px;
+            border-radius: var(--md-shape-pill);
+            font-weight: 600;
+        }
+
+        .surprise-effect {
+            animation: pulseExpressive 0.4s var(--md-motion-emphasized);
+        }
+
+        @keyframes pulseExpressive {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 12px 10px; }
+            .game-container { padding: 16px; border-radius: 24px; }
+            .logo-icon { width: 40px; height: 40px; font-size: 1.25rem; }
+            h1 { font-size: 1.25rem; }
+            .control-card { padding: 14px; }
+            .status-text { text-align: left; }
+            .tile .cover-layer span { font-size: 0.8rem; }
+            .big-answer { font-size: 1.45rem; padding: 12px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="title-area">
+        <div class="logo-wrapper">
+            <div class="logo-icon">?</div>
+            <h1>เปิดป้ายทายภาพ</h1>
+        </div>
+        <div class="chip-version">36 ช่อง · 6×6 ตาราง</div>
+    </div>
+
+    <div class="control-card">
+        <div class="row-flex">
+            <div class="field">
+                <label for="imageUploader">อัปโหลดรูปภาพ</label>
+                <div class="file-input-wrap">
+                    <input type="file" id="imageUploader" accept="image/jpeg,image/png,image/webp">
+                </div>
+                <div class="hint-text">JPG / PNG / WEBP — แสดง 100% ทึบแสง</div>
+            </div>
+            <div class="btn-group">
+                <button id="resetPuzzleBtn" class="btn-outline" type="button">⟳ เริ่มใหม่</button>
+                <button id="surpriseBtn" class="btn-surprise" type="button">✦ SURPRISE</button>
+            </div>
+        </div>
+        <div class="row-flex">
+            <div class="field">
+                <label for="correctAnswerInput">ตั้งคำตอบที่ถูกต้อง (เฉลย)</label>
+                <input type="text" id="correctAnswerInput" placeholder="เช่น พระอาทิตย์, แมว, ภูเขาไฟฟูจิ ...">
+            </div>
+            <div class="btn-group">
+                <button id="setAnswerBtn" class="btn-tonal" type="button">✓ บันทึก</button>
+                <button id="revealAnswerBtn" class="btn-reveal" type="button">เฉลยคำตอบ</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-panel">
+        <div class="stats-left">
+            <div class="score-badge">★ <span id="scoreValue">100</span></div>
+            <div class="tile-counter">เปิดแล้ว <span id="openedCountDisplay">0</span> / 36</div>
+        </div>
+        <div class="status-text" id="statusMessage">คลิกป้ายเพื่อเปิดทีละช่อง</div>
+    </div>
+
+    <div class="puzzle-wrapper">
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+    </div>
+
+    <div id="messageArea"></div>
+
+    <footer>
+        <span>เปิดป้ายละ -3 · Surprise: x2(≤100) / ÷2 / +10 / เปิดฟรี / เด้ง 100 / เสี่ยงโชค</span>
+        <span class="version-center">เปิดป้ายทายภาพ v2.0 · Material You</span>
+    </footer>
+</div>
+
+<script>
+    // ========== 36 ป้าย (6x6) — แสดงรูป 100% ทึบแสง ==========
+    const TOTAL_TILES = 36;
+    const GRID_SIZE = 6;
+
+    let currentImageData = null;
+    let currentImgWidth = 0, currentImgHeight = 0;
+    let tilesState = new Array(TOTAL_TILES).fill(false);
+    let totalOpened = 0;
+    let currentScore = 100;
+    let correctAnswer = "";
+
+    const grid = document.getElementById('puzzleGrid');
+    const imageUpload = document.getElementById('imageUploader');
+    const resetBtn = document.getElementById('resetPuzzleBtn');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const setAnswerBtn = document.getElementById('setAnswerBtn');
+    const revealAnswerBtn = document.getElementById('revealAnswerBtn');
+    const correctInput = document.getElementById('correctAnswerInput');
+    const scoreSpan = document.getElementById('scoreValue');
+    const openedSpan = document.getElementById('openedCountDisplay');
+    const statusSpan = document.getElementById('statusMessage');
+    const msgArea = document.getElementById('messageArea');
+
+    let tileElements = [];
+
+    function updateUI() {
+        scoreSpan.innerText = Math.floor(currentScore);
+        openedSpan.innerText = totalOpened;
+        if (totalOpened === TOTAL_TILES) {
+            statusSpan.innerText = "เปิดครบทุกป้ายแล้ว! กด 'เฉลยคำตอบ' เพื่อดูคำตอบ";
+        }
+    }
+
+    function applyPenalty() {
+        if (currentScore <= 0) {
+            currentScore = 0;
+            updateUI();
+            return;
+        }
+        currentScore = Math.max(0, currentScore - 3);
+        updateUI();
+    }
+
+    function showTempMessage(msg, duration = 1500) {
+        const oldMsg = statusSpan.innerText;
+        statusSpan.innerText = msg;
+        setTimeout(() => {
+            if (statusSpan.innerText === msg) statusSpan.innerText = oldMsg;
+        }, duration);
+    }
+
+    function showFeedbackPill(text, isPrimary = false, duration = 2200) {
+        msgArea.innerHTML = `<div class="feedback-pill ${isPrimary ? 'primary' : ''}">${escapeHtml(text)}</div>`;
+        setTimeout(() => {
+            if (msgArea.textContent === text) msgArea.innerHTML = "";
+        }, duration);
+    }
+
+    function revealTile(index, isFree = false) {
+        if (tilesState[index]) return false;
+        tilesState[index] = true;
+        totalOpened++;
+
+        if (!isFree) {
+            applyPenalty();
+        } else {
+            showTempMessage(`เปิดฟรี! ป้าย ${index + 1} ไม่เสียคะแนน`, 1300);
+        }
+
+        const tileDiv = tileElements[index];
+        if (tileDiv) {
+            tileDiv.classList.add('revealed');
+        }
+        updateUI();
+        return true;
+    }
+
+    function buildGridWithFullImage(imgElement) {
+        if (!imgElement) return;
+
+        currentImageData = imgElement;
+        currentImgWidth = imgElement.width;
+        currentImgHeight = imgElement.height;
+
+        grid.innerHTML = "";
+        tileElements = [];
+
+        grid.style.gridTemplateColumns = `repeat(${GRID_SIZE}, 1fr)`;
+        grid.style.aspectRatio = `${currentImgWidth} / ${currentImgHeight}`;
+
+        const tileWidthPx = currentImgWidth / GRID_SIZE;
+        const tileHeightPx = currentImgHeight / GRID_SIZE;
+
+        for (let i = 0; i < TOTAL_TILES; i++) {
+            const row = Math.floor(i / GRID_SIZE);
+            const col = i % GRID_SIZE;
+
+            const tile = document.createElement('div');
+            tile.className = 'tile';
+            if (tilesState[i]) tile.classList.add('revealed');
+
+            const canvas = document.createElement('canvas');
+            canvas.width = tileWidthPx;
+            canvas.height = tileHeightPx;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(
+                imgElement,
+                col * tileWidthPx, row * tileHeightPx, tileWidthPx, tileHeightPx,
+                0, 0, tileWidthPx, tileHeightPx
+            );
+
+            const cover = document.createElement('div');
+            cover.className = 'cover-layer';
+            const spanNum = document.createElement('span');
+            spanNum.innerText = i + 1;
+            cover.appendChild(spanNum);
+
+            tile.appendChild(canvas);
+            tile.appendChild(cover);
+
+            tile.addEventListener('click', (function(idx) {
+                return function() { onTileClick(idx); };
+            })(i));
+
+            grid.appendChild(tile);
+            tileElements.push(tile);
+        }
+
+        updateUI();
+    }
+
+    function onTileClick(index) {
+        if (tilesState[index]) return;
+        revealTile(index, false);
+        if (totalOpened === TOTAL_TILES) {
+            statusSpan.innerText = `เปิดครบ! คะแนน ${currentScore} กด 'เฉลยคำตอบ'`;
+        }
+    }
+
+    function resetGame() {
+        if (!currentImageData) {
+            statusSpan.innerText = "กรุณาอัปโหลดรูปก่อน";
+            return;
+        }
+        for (let i = 0; i < TOTAL_TILES; i++) {
+            tilesState[i] = false;
+            if (tileElements[i]) {
+                tileElements[i].classList.remove('revealed');
+            }
+        }
+        totalOpened = 0;
+        currentScore = 100;
+        updateUI();
+        statusSpan.innerText = "เริ่มใหม่ — คะแนน 100";
+        msgArea.innerHTML = "";
+    }
+
+    function capScore(score) {
+        return Math.min(100, Math.max(0, score));
+    }
+
+    function surpriseRandom() {
+        if (!currentImageData) {
+            statusSpan.innerText = "อัปโหลดรูปก่อนใช้ Surprise";
+            return;
+        }
+        const effects = ['double', 'half', 'rollback', 'freeReveal', 'resetScore', 'luck'];
+        const chosen = effects[Math.floor(Math.random() * effects.length)];
+        let effectMsg = "";
+
+        switch (chosen) {
+            case 'double':
+                currentScore = capScore(currentScore * 2);
+                effectMsg = `x2 = ${currentScore}`;
+                break;
+            case 'half':
+                currentScore = capScore(Math.floor(currentScore / 2));
+                effectMsg = `÷2 = ${currentScore}`;
+                break;
+            case 'rollback':
+                currentScore = capScore(currentScore + 10);
+                effectMsg = `+10 = ${currentScore}`;
+                break;
+            case 'freeReveal':
+                let unrevealed = [];
+                for (let i = 0; i < TOTAL_TILES; i++) if (!tilesState[i]) unrevealed.push(i);
+                if (unrevealed.length > 0) {
+                    let count = Math.min(3, unrevealed.length);
+                    for (let k = 0; k < count; k++) {
+                        let randIdx = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+                        if (!tilesState[randIdx]) revealTile(randIdx, true);
+                        unrevealed = unrevealed.filter(idx => idx !== randIdx);
+                    }
+                    effectMsg = `เปิดฟรี ${count} ใบ!`;
+                    updateUI();
+                    surpriseBtn.classList.add('surprise-effect');
+                    setTimeout(() => surpriseBtn.classList.remove('surprise-effect'), 400);
+                    showFeedbackPill(`✦ SURPRISE! ${effectMsg}`, false, 2000);
+                    return;
+                } else {
+                    effectMsg = `ไม่มีป้ายเหลือ`;
+                    showTempMessage(effectMsg, 1500);
+                    surpriseBtn.classList.add('surprise-effect');
+                    setTimeout(() => surpriseBtn.classList.remove('surprise-effect'), 400);
+                    return;
+                }
+            case 'resetScore':
+                currentScore = 100;
+                effectMsg = `เด้งกลับ 100`;
+                break;
+            case 'luck':
+                let luck = Math.random() > 0.5 ? 20 : -15;
+                currentScore = capScore(currentScore + luck);
+                effectMsg = luck > 0 ? `+${luck} = ${currentScore}` : `${luck} = ${currentScore}`;
+                break;
+        }
+        updateUI();
+        showTempMessage(`✦ SURPRISE! ${effectMsg}`, 1800);
+
+        surpriseBtn.classList.add('surprise-effect');
+        setTimeout(() => surpriseBtn.classList.remove('surprise-effect'), 400);
+
+        showFeedbackPill(`✦ SURPRISE! ${effectMsg}`, false, 2000);
+    }
+
+    function saveAnswer() {
+        const ans = correctInput.value.trim();
+        if (ans === "") {
+            statusSpan.innerText = "กรุณาพิมพ์คำเฉลย";
+            return;
+        }
+        correctAnswer = ans;
+        correctInput.value = "";
+        statusSpan.innerText = `บันทึกเฉลย "${correctAnswer}" แล้ว`;
+        showFeedbackPill(`บันทึกเฉลย: ${correctAnswer}`, true, 2200);
+    }
+
+    function showAnswerWithScore() {
+        if (correctAnswer === "") {
+            statusSpan.innerText = "ยังไม่มีคำเฉลย! ตั้งคำตอบก่อน";
+            return;
+        }
+        const finalPoints = Math.floor(currentScore);
+        const modalDiv = document.createElement('div');
+        modalDiv.className = 'answer-modal';
+        modalDiv.innerHTML = `
+            <div class="answer-card">
+                <h3>เฉลยคำตอบ</h3>
+                <div class="big-answer">${escapeHtml(correctAnswer)}</div>
+                <div class="score-got">คะแนนของคุณ: ${finalPoints}</div>
+                <button id="closeAnswerModal" class="btn-filled" type="button" style="width: 100%;">ปิด</button>
+            </div>
+        `;
+        document.body.appendChild(modalDiv);
+        showFeedbackPill(`เฉลย! คุณได้ ${finalPoints} คะแนน`, true, 3000);
+        const closeModal = () => modalDiv.remove();
+        modalDiv.querySelector('#closeAnswerModal').addEventListener('click', closeModal);
+        modalDiv.addEventListener('click', (e) => { if (e.target === modalDiv) closeModal(); });
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function handleImageUpload(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const url = e.target.result;
+            const img = new Image();
+            img.onload = () => {
+                for (let i = 0; i < TOTAL_TILES; i++) tilesState[i] = false;
+                totalOpened = 0;
+                currentScore = 100;
+                correctAnswer = "";
+                correctInput.value = "";
+                msgArea.innerHTML = "";
+                buildGridWithFullImage(img);
+                statusSpan.innerText = "อัปโหลดสำเร็จ — ทึบแสง 100%";
+            };
+            img.src = url;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    imageUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith('image/')) handleImageUpload(file);
+        else statusSpan.innerText = "กรุณาเลือกไฟล์รูปภาพ (JPG, PNG, WEBP)";
+    });
+    resetBtn.addEventListener('click', resetGame);
+    surpriseBtn.addEventListener('click', surpriseRandom);
+    setAnswerBtn.addEventListener('click', saveAnswer);
+    revealAnswerBtn.addEventListener('click', showAnswerWithScore);
+
+    // ตัวอย่าง Material You Demo Canvas
+    function generateDemoImage() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 600;
+        canvas.height = 600;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 600, 600);
+        grad.addColorStop(0, '#9EF2E4');
+        grad.addColorStop(0.55, '#CCE8E2');
+        grad.addColorStop(1, '#EDDCFF');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 600, 600);
+
+        // Decorative Material You organic shapes
+        ctx.fillStyle = 'rgba(0, 106, 96, 0.12)';
+        ctx.beginPath();
+        ctx.arc(160, 170, 110, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(107, 83, 140, 0.14)';
+        ctx.beginPath();
+        ctx.arc(440, 420, 130, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00201C';
+        ctx.font = 'bold 64px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("?", 300, 230);
+        ctx.font = 'bold 30px "Noto Sans Thai", sans-serif';
+        ctx.fillText("เปิดป้ายทายภาพ", 300, 305);
+        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#3F4947';
+        ctx.fillText("36 ช่อง · 6×6 ตาราง", 300, 355);
+        ctx.font = '500 15px "Noto Sans Thai", sans-serif';
+        ctx.fillStyle = '#006A60';
+        ctx.fillText("อัปโหลดรูปภาพของคุณเพื่อเริ่มเล่น", 300, 410);
+
+        const img = new Image();
+        img.onload = () => {
+            for (let i = 0; i < TOTAL_TILES; i++) tilesState[i] = false;
+            totalOpened = 0;
+            currentScore = 100;
+            correctAnswer = "";
+            buildGridWithFullImage(img);
+            statusSpan.innerText = "เปิดป้ายทายภาพ — อัปโหลดรูปจริงเพื่อเริ่ม";
+        };
+        img.src = canvas.toDataURL();
+    }
+
+    generateDemoImage();
+</script>
+</body>
+</html>
