@@ -638,6 +638,9 @@
             <div class="btn-group">
                 <button id="resetPuzzleBtn" class="btn-outline" type="button">⟳ เริ่มใหม่</button>
                 <button id="surpriseBtn" class="btn-surprise" type="button">✦ SURPRISE</button>
+                <button id="saveGameBtn" class="btn-tonal" type="button">💾 Save as</button>
+                <button id="openGameBtn" class="btn-outline" type="button">📂 Open</button>
+                <input type="file" id="openGameInput" accept=".json,application/json" style="display: none;">
             </div>
         </div>
         <div class="row-flex">
@@ -687,6 +690,7 @@
     const GRID_SIZE = 6;
 
     let currentImageData = null;
+    let currentImageUrl = "";
     let currentImgWidth = 0, currentImgHeight = 0;
     let tilesState = new Array(TOTAL_TILES).fill(false);
     let totalOpened = 0;
@@ -697,6 +701,10 @@
     const imageUpload = document.getElementById('imageUploader');
     const resetBtn = document.getElementById('resetPuzzleBtn');
     const surpriseBtn = document.getElementById('surpriseBtn');
+    const saveGameBtn = document.getElementById('saveGameBtn');
+    const openGameBtn = document.getElementById('openGameBtn');
+    const openGameInput = document.getElementById('openGameInput');
+    const noteInput = document.getElementById('noteInput');
     const setAnswerBtn = document.getElementById('setAnswerBtn');
     const revealAnswerBtn = document.getElementById('revealAnswerBtn');
     const correctInput = document.getElementById('correctAnswerInput');
@@ -959,6 +967,7 @@
             const url = e.target.result;
             const img = new Image();
             img.onload = () => {
+                currentImageUrl = url;
                 for (let i = 0; i < TOTAL_TILES; i++) tilesState[i] = false;
                 totalOpened = 0;
                 currentScore = 100;
@@ -973,6 +982,142 @@
         reader.readAsDataURL(file);
     }
 
+    function triggerFallbackDownload(jsonString, filename) {
+        const blob = new Blob([jsonString], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function saveGame() {
+        if (!currentImageUrl) {
+            statusSpan.innerText = "ไม่มีข้อมูลเกมสำหรับบันทึก";
+            return;
+        }
+        const saveData = {
+            version: 2,
+            imageDataUrl: currentImageUrl,
+            tilesState: tilesState.slice(),
+            totalOpened: totalOpened,
+            currentScore: currentScore,
+            correctAnswer: correctAnswer,
+            note: noteInput.value,
+            savedAt: new Date().toISOString()
+        };
+        const jsonString = JSON.stringify(saveData, null, 2);
+        const defaultName = `puzzle-save-${new Date().toISOString().slice(0, 10)}.json`;
+
+        try {
+            localStorage.setItem('puzzle_game_36_save', jsonString);
+        } catch (err) {
+            // Ignore storage errors in restricted environments
+        }
+
+        const modalDiv = document.createElement('div');
+        modalDiv.className = 'answer-modal';
+        modalDiv.innerHTML = `
+            <div class="answer-card" style="text-align: left;">
+                <h3 style="text-align: center; margin-bottom: 16px;">💾 Save as (บันทึกไฟล์เกม)</h3>
+                <label for="saveFileNameInput" style="display: block; font-size: 0.78rem; font-weight: 600; color: var(--md-on-surface-variant); margin-bottom: 6px;">ชื่อไฟล์ (.json)</label>
+                <input type="text" id="saveFileNameInput" value="${escapeHtml(defaultName)}" style="margin-bottom: 10px;">
+                <div class="hint-text" style="margin-bottom: 18px;">เมื่อกดบันทึก เบราว์เซอร์ที่รองรับจะเปิดหน้าต่างให้เลือกโฟลเดอร์ที่เก็บไฟล์ได้</div>
+                <div class="btn-group" style="justify-content: flex-end;">
+                    <button id="cancelSaveAsBtn" class="btn-outline" type="button">ยกเลิก</button>
+                    <button id="confirmSaveAsBtn" class="btn-filled" type="button">เลือกที่เก็บและบันทึก</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modalDiv);
+
+        const nameInput = modalDiv.querySelector('#saveFileNameInput');
+        nameInput.focus();
+        nameInput.select();
+
+        const closeModal = () => modalDiv.remove();
+        modalDiv.querySelector('#cancelSaveAsBtn').addEventListener('click', closeModal);
+        modalDiv.addEventListener('click', (e) => { if (e.target === modalDiv) closeModal(); });
+
+        modalDiv.querySelector('#confirmSaveAsBtn').addEventListener('click', async () => {
+            let filename = nameInput.value.trim() || defaultName;
+            if (!filename.toLowerCase().endsWith('.json')) {
+                filename += '.json';
+            }
+
+            if (typeof window.showSaveFilePicker === 'function') {
+                try {
+                    const fileHandle = await window.showSaveFilePicker({
+                        suggestedName: filename,
+                        types: [{
+                            description: 'Puzzle Game Save (.json)',
+                            accept: { 'application/json': ['.json'] }
+                        }]
+                    });
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(jsonString);
+                    await writable.close();
+                    closeModal();
+                    statusSpan.innerText = `บันทึกไฟล์ "${fileHandle.name || filename}" เรียบร้อยแล้ว`;
+                    showFeedbackPill(`💾 บันทึกไฟล์ ${fileHandle.name || filename} แล้ว`, true, 2400);
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        statusSpan.innerText = "ยกเลิกการบันทึกไฟล์";
+                        return;
+                    }
+                    // Fall back to standard download if File System Access API is blocked (e.g. iframe)
+                }
+            }
+
+            triggerFallbackDownload(jsonString, filename);
+            closeModal();
+            statusSpan.innerText = `บันทึกไฟล์ "${filename}" เรียบร้อยแล้ว`;
+            showFeedbackPill(`💾 บันทึกไฟล์ ${filename} แล้ว`, true, 2400);
+        });
+    }
+
+    function openGameFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (!data || !Array.isArray(data.tilesState) || data.tilesState.length !== TOTAL_TILES || typeof data.imageDataUrl !== 'string') {
+                    statusSpan.innerText = "ไฟล์เกมไม่ถูกต้อง";
+                    showFeedbackPill("ไม่สามารถเปิดไฟล์นี้ได้: รูปแบบข้อมูลไม่ถูกต้อง", false, 2600);
+                    return;
+                }
+
+                const img = new Image();
+                img.onload = () => {
+                    currentImageUrl = data.imageDataUrl;
+                    tilesState = data.tilesState.map(Boolean);
+                    totalOpened = tilesState.filter(Boolean).length;
+                    currentScore = typeof data.currentScore === 'number' ? capScore(data.currentScore) : 100;
+                    correctAnswer = typeof data.correctAnswer === 'string' ? data.correctAnswer : "";
+                    correctInput.value = "";
+                    noteInput.value = typeof data.note === 'string' ? data.note : "";
+                    msgArea.innerHTML = "";
+                    buildGridWithFullImage(img);
+                    statusSpan.innerText = `เปิดไฟล์เกมสำเร็จ — เปิดแล้ว ${totalOpened} / 36`;
+                    showFeedbackPill("📂 โหลดเกมที่บันทึกไว้เรียบร้อยแล้ว", true, 2200);
+                };
+                img.onerror = () => {
+                    statusSpan.innerText = "ไม่สามารถโหลดรูปภาพจากไฟล์เกมได้";
+                };
+                img.src = data.imageDataUrl;
+            } catch (err) {
+                statusSpan.innerText = "ไม่สามารถอ่านไฟล์เกม (.json) ได้";
+                showFeedbackPill("ไฟล์ไม่ใช่ JSON ที่ถูกต้อง", false, 2600);
+            }
+        };
+        reader.readAsText(file);
+    }
+
     imageUpload.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (file && file.type.startsWith('image/')) handleImageUpload(file);
@@ -980,6 +1125,15 @@
     });
     resetBtn.addEventListener('click', resetGame);
     surpriseBtn.addEventListener('click', surpriseRandom);
+    saveGameBtn.addEventListener('click', saveGame);
+    openGameBtn.addEventListener('click', () => {
+        openGameInput.value = "";
+        openGameInput.click();
+    });
+    openGameInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) openGameFile(file);
+    });
     setAnswerBtn.addEventListener('click', saveAnswer);
     revealAnswerBtn.addEventListener('click', showAnswerWithScore);
 
@@ -1021,8 +1175,10 @@
         ctx.fillStyle = '#006A60';
         ctx.fillText("อัปโหลดรูปภาพของคุณเพื่อเริ่มเล่น", 300, 410);
 
+        const demoUrl = canvas.toDataURL();
         const img = new Image();
         img.onload = () => {
+            currentImageUrl = demoUrl;
             for (let i = 0; i < TOTAL_TILES; i++) tilesState[i] = false;
             totalOpened = 0;
             currentScore = 100;
@@ -1030,7 +1186,7 @@
             buildGridWithFullImage(img);
             statusSpan.innerText = "เปิดป้ายทายภาพ — อัปโหลดรูปจริงเพื่อเริ่ม";
         };
-        img.src = canvas.toDataURL();
+        img.src = demoUrl;
     }
 
     generateDemoImage();
