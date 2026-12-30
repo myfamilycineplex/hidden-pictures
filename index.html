@@ -934,6 +934,18 @@
             return;
         }
         const finalPoints = Math.floor(currentScore);
+
+        for (let i = 0; i < TOTAL_TILES; i++) {
+            if (!tilesState[i]) {
+                tilesState[i] = true;
+                totalOpened++;
+                if (tileElements[i]) {
+                    tileElements[i].classList.add('revealed');
+                }
+            }
+        }
+        updateUI();
+
         const modalDiv = document.createElement('div');
         modalDiv.className = 'answer-modal';
         modalDiv.innerHTML = `
